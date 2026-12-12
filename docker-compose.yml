@@ -1,0 +1,26 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: safety
+      POSTGRES_PASSWORD: safety
+      POSTGRES_DB: safety
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  api:
+    build: .
+    environment:
+      DATABASE_URL: postgresql+psycopg2://safety:safety@db:5432/safety
+      SNAPSHOT_DIR: /app/snapshots
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./snapshots:/app/snapshots
+    depends_on:
+      - db
+
+volumes:
+  pgdata:
