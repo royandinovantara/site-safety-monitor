@@ -23,9 +23,12 @@ class Violation(Base):
     image_file: Mapped[str] = mapped_column(String(255))
 
 
-class MaterialLog(Base):
-    __tablename__ = "material_logs"
+class TrafficLog(Base):
+    """Unique motorcycles / helmet usage counted during one logging interval."""
+    __tablename__ = "traffic_logs"
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow, index=True)
     camera_id: Mapped[str] = mapped_column(String(50))
-    count: Mapped[int] = mapped_column(Integer)
+    motorcycles: Mapped[int] = mapped_column(Integer)
+    with_helmet: Mapped[int] = mapped_column(Integer)
+    no_helmet: Mapped[int] = mapped_column(Integer)

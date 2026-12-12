@@ -5,7 +5,6 @@ val: valid/images
 test: test/images
 
 names:
-  0: person
+  0: motorcycle
   1: helmet
-  2: vest
-  3: material
+  2: no_helmet

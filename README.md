@@ -1,19 +1,20 @@
-# Site Safety & Material Monitor
+# Motorcycle Helmet Detection
 
-Real-time computer vision system that detects PPE violations (missing helmet / vest) and counts materials
-on a construction or warehouse site, logs events to PostgreSQL, and exposes them through a REST API.
+Real-time computer vision system that detects whether motorcycle riders wear a helmet, tracks each rider so
+every violation is logged once, stores events in PostgreSQL, and exposes them through a REST API.
 
-> Built by a project-logistics professional moving into AI. The problem is taken from real site work.
+> Road-safety use case: helmet compliance monitoring from a fixed camera (traffic, campus or parking gate).
 
 <!-- TODO: add demo GIF / video link here -->
 
 ## Features
 - Object detection with a custom-trained YOLO model (transfer learning from pretrained weights)
 - Live input from webcam or IP camera (RTSP/HTTP)
-- Violation logic: person without helmet in head region, person without vest
+- Classes: motorcycle, helmet, no_helmet; a head is linked to a rider only if it sits above/within a motorcycle box
+- ByteTrack tracking so each rider without a helmet is reported once
 - Snapshot saved and event stored in PostgreSQL (with per-violation cooldown)
 - FastAPI REST API + Docker Compose for API and database
-- Periodic material counts for logistics monitoring
+- Periodic traffic stats: motorcycles counted and helmet compliance rate
 
 ## Architecture
 ```
@@ -26,8 +27,8 @@ Camera -> detect.py (YOLO + OpenCV) -> POST -> FastAPI -> PostgreSQL
 Python, PyTorch, Ultralytics YOLO, OpenCV, Roboflow, FastAPI, SQLAlchemy, PostgreSQL, Docker, Git/GitHub
 
 ## Dataset
-- Source: own photos + public datasets from Roboflow Universe (add link)
-- Classes: person, helmet, vest, material
+- Source: own videos (frames sampled at 1 fps, split per video) + optional public data from Roboflow Universe (add link)
+- Classes: motorcycle, helmet, no_helmet
 - Split: train / valid / test (add image counts)
 
 ## Results
@@ -61,8 +62,8 @@ API docs: http://localhost:8000/docs
 | GET | /health | Health check |
 | POST | /violations | Store a violation event |
 | GET | /violations | Latest violations (with image URL) |
-| POST | /material-logs | Store a material count |
-| GET | /stats | Totals by violation type, latest material count |
+| POST | /traffic-logs | Store motorcycles / helmet counts for an interval |
+| GET | /stats | Total violations, motorcycles counted, helmet compliance rate |
 
 ## Roadmap
 - [ ] Week 1: dataset collected and annotated in Roboflow
